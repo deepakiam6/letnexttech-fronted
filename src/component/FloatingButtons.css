@@ -1,0 +1,56 @@
+/* FloatingButtons.css */
+.floating-buttons {
+  position: fixed;
+  bottom: 90px; /* above the toggle */
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 6500; /* below chat toggle/window but high over page content */
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.floating-buttons.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.96);
+}
+
+/* Common button style */
+.float-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease, transform 0.18s ease;
+}
+
+/* WhatsApp */
+.float-btn.whatsapp { background: #25d366; }
+.float-btn.whatsapp:hover { transform: translateY(-3px); }
+
+/* LinkedIn */
+.float-btn.linkedin { background: #0077b5; }
+.float-btn.linkedin:hover { transform: translateY(-3px); }
+
+/* Bounce */
+.bounce { animation: bounceLoop 2s infinite ease-in-out; }
+@keyframes bounceLoop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Rotate on click */
+.float-btn.rotate {
+  animation: rotateBounce 0.8s ease both;
+}
+@keyframes rotateBounce {
+  0% { transform: rotate(0deg) translateY(0); }
+  40% { transform: rotate(180deg) translateY(-10px); }
+  100% { transform: rotate(360deg) translateY(0); }
+}

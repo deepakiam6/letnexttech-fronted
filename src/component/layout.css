@@ -1,0 +1,283 @@
+/* src/component/Layout.css */
+
+/* --- Base Styles (Mobile-First) --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    overflow-x: hidden;
+}
+
+/* --- Header & Top Bar --- */
+.header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+.top-bar {
+    background-color: #002244;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.top-right {
+    margin-top: 0.5rem;
+}
+
+.top-right .top-link {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.top-right .top-link:hover {
+    color: #f7931e;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1rem;
+    background-color: #fff;
+}
+
+.logo-placeholder {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #002244;
+}
+
+.nav-links-container {
+    display: none;
+}
+
+.hamburger-icon {
+    display: block;
+    background: none;
+    border: none;
+    color: #002244;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* --- Responsive Sidebar (unchanged) --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -100vw;
+    width: 75vw;
+    max-width: 300px;
+    height: 100vh;
+    background-color: #fff;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    transition: left 0.3s ease-in-out;
+    z-index: 1001;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.sidebar-logo-placeholder {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #002244;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #002244;
+    cursor: pointer;
+}
+
+.sidebar-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar-nav-list li a {
+    text-decoration: none;
+    color: #002244;
+    font-weight: 500;
+    display: block;
+    padding: 0.5rem 0;
+    transition: color 0.2s ease;
+}
+
+.sidebar-nav-list li a:hover {
+    color: #f7931e;
+}
+
+.sidebar-nav-list .with-arrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-contact, .sidebar-socials {
+    padding: 1rem 0;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 1rem;
+}
+
+.sidebar-socials {
+    text-align: center;
+}
+
+.sidebar-socials a {
+    color: #002244;
+    font-size: 1.5rem;
+    margin: 0 0.5rem;
+    transition: color 0.2s ease;
+}
+
+.sidebar-socials a:hover {
+    color: #f7931e;
+}
+
+/* --- Footer (unchanged) --- */
+.footer {
+    background-color: #002244;
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+/* --- Media Queries for Larger Screens (Desktop View) --- */
+@media (min-width: 1024px) {
+    .top-bar {
+        flex-direction: row;
+        padding: 0.5rem 2rem;
+    }
+
+    .top-right {
+        margin-top: 0;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 1rem 2rem;
+    }
+
+    .logo-container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-links-container {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        flex: 3;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .nav-actions {
+        display: flex;
+        gap: 1rem;
+        margin-left: auto;
+    }
+
+    .nav-item {
+        color: #002244;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.75rem 1rem;
+        transition: color 0.3s ease;
+        border-radius: 5px;
+    }
+
+    .nav-item:hover {
+        color: #f7931e;
+        background-color: #f0f0f0;
+    }
+    
+    .nav-button {
+        background-color: #f7931e;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        padding: 0.6rem 1rem;
+        transition: background-color 0.3s ease;
+        text-decoration: none;   /* ✅ removes underline */
+         display: inline-block;   /* ✅ makes link behave like a button */
+         white-space: nowrap;
+    }
+    
+    .nav-button:hover {
+        background-color: #e68315;
+        text-decoration: none;   /* ✅ keep underline off on hover too */
+    }
+    .nav-button:active {
+  background-color: #cc6f10;  /* Even darker when pressed */
+  transform: scale(0.96);     /* ✅ pressed effect */
+}
+
+    .hamburger-icon {
+        display: none;
+    }
+}
+
+/* For small tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .nav-links-container {
+        display: none;
+    }
+    .hamburger-icon {
+        display: block;
+    }
+}

@@ -1,0 +1,80 @@
+/* src/component/privacy.css */
+
+.privacy-page {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px 40px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.privacy-page h1 {
+  font-size: 2.4rem;
+  color: #003366;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.privacy-page h2 {
+  font-size: 1.6rem;
+  color: #ff6600;
+  margin-top: 30px;
+  margin-bottom: 12px;
+  border-left: 4px solid #ff6600;
+  padding-left: 10px;
+}
+
+.privacy-page p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  line-height: 1.8;
+}
+
+.privacy-page ul {
+  margin: 15px 0 20px 25px;
+  padding-left: 10px;
+}
+
+.privacy-page ul li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+  position: relative;
+}
+
+.privacy-page ul li::before {
+  content: "✔";
+  color: #4CAF50;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.privacy-page a {
+  color: #003366;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.privacy-page a:hover {
+  text-decoration: underline;
+  color: #ff6600;
+}
+
+@media (max-width: 768px) {
+  .privacy-page {
+    padding: 20px;
+    margin: 30px 12px;
+  }
+
+  .privacy-page h1 {
+    font-size: 1.8rem;
+  }
+
+  .privacy-page h2 {
+    font-size: 1.3rem;
+  }
+}

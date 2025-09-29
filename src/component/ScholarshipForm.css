@@ -1,0 +1,140 @@
+.scholarship-wrapper {
+  background: #f9fafc;
+  padding: 60px 20px;
+}
+
+.scholarship-container {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: stretch; /* 🔑 make both equal height */
+}
+
+/* Common card styles for both sides */
+.course-details,
+.form-section {
+  flex: 1;
+  background: #fff;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left column */
+.course-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  margin-bottom: 20px;
+  color: #111;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.sub-title {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #0066ff;
+  font-size: 18px;
+}
+
+.course-details ul {
+  margin-left: 20px;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* Right column (form) */
+.form-title {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #0066ff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #222;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: border 0.3s;
+}
+
+/* Dropdown custom styles */
+.form-group select {
+  background-color: #fff;
+  appearance: none; /* remove default arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+
+  /* Custom arrow */
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23666' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #0066ff;
+  outline: none;
+}
+
+/* Button */
+.submit-btn {
+  margin-top: auto; /* 🔑 push button to bottom */
+  width: 100%;
+  padding: 14px;
+  background: #0066ff;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  font-size: 16px;
+}
+
+.submit-btn:hover {
+  background: #0052cc;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .scholarship-container {
+    flex-direction: column;
+  }
+
+  .course-details,
+  .form-section {
+    padding: 25px;
+  }
+
+  .course-image {
+    height: 200px;
+  }
+}
