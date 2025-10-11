@@ -4,15 +4,11 @@ import {
   FaWhatsapp,
   FaLinkedin,
   FaInstagram,
-  FaFolder,
-  FaFacebook,
-  FaTwitter,
   FaMapMarkerAlt,
-  FaPhone,
+  FaPhoneAlt,   // ✅ Updated here
   FaEnvelope,
   FaClock,
   FaGlobe,
-  FaDesktop,
 } from "react-icons/fa";
 
 const Footer = () => {
@@ -32,9 +28,9 @@ const Footer = () => {
 
           <div className="social-icons">
             <a href="https://api.whatsapp.com/send/?phone=919043327940&text&type=phone_number&app_absent=0" aria-label="WhatsApp"><FaWhatsapp /></a>
-            <a href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQGD9tujpes_yQAAAZlhMa6wkOfdpRWd1RTQ57heeVHmPcQh8jrVuoixO1BngLCP4TmO9psa3huvj6wsLm0Z8fz46FEMoBNs45L30-uCU38akyopMxmEPT4SK1RpFWxtB-xK9i8=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fletnexttechnologies1%3Futm_source%3Dshare%26utm_campaign%3Dshare_via%26utm_content%3Dprofile%26utm_medium%3Dandroid_app" aria-label="LinkedIn"><FaLinkedin /></a>
-            <a href="https://www.instagram.com/letnext_technologies/?igsh=MWF5MnZvN3pvbjF2#" aria-label="Instagram"><FaInstagram /></a>
-            <a href="https://letnexttechnologies.com/" aria-label="Portfolio"><FaGlobe  /></a>
+            <a href="https://www.linkedin.com/in/letnexttechnologies1" aria-label="LinkedIn"><FaLinkedin /></a>
+            <a href="https://www.instagram.com/letnext_technologies/" aria-label="Instagram"><FaInstagram /></a>
+            <a href="https://letnexttechnologies.com/" aria-label="Portfolio"><FaGlobe /></a>
           </div>
         </div>
 
@@ -60,7 +56,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Contact information (fixed alignment) */}
+        {/* Contact Information */}
         <div className="footer-section">
           <h3 className="footer-subtitle">Contact Information</h3>
 
@@ -68,22 +64,22 @@ const Footer = () => {
             <li className="contact-item">
               <span className="contact-icon"><FaMapMarkerAlt /></span>
               <span className="contact-text">
-                217,Kulavikaradu,P.VellalaPalayam,Gobi<br />
+                217, Kulavikaradu, P.VellalaPalayam, Gobi<br />
                 Erode, Tamil Nadu 638476.
               </span>
             </li>
 
             <li className="contact-item">
-              <span className="contact-icon"><FaPhone /></span>
+              <span className="contact-icon"><FaPhoneAlt /></span>  {/* ✅ Corrected icon */}
               <span className="contact-text">
-                <a href="tel:+919866XXXXXX">+91  9940847940</a>
+                <a href="tel:+919940847940">+91 9940847940</a>
               </span>
             </li>
 
             <li className="contact-item">
               <span className="contact-icon"><FaEnvelope /></span>
               <span className="contact-text">
-                <a href="mailto:info@vectorindia.com">lnt@letnexttechnologies.com</a>
+                <a href="mailto:lnt@letnexttechnologies.com">lnt@letnexttechnologies.com</a>
               </span>
             </li>
 
@@ -104,7 +100,7 @@ const Footer = () => {
 
       {/* Bottom */}
       <div className="footer-bottom">
-        <p>© 2025 Vector India. All rights reserved. | Empowering Future Technologists</p>
+        <p>© 2025 Letnext Technologies. All rights reserved. | Empowering Future Technologists</p>
         <div className="footer-links">
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms-of-service">Terms of Service</a>

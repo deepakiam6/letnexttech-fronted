@@ -31,14 +31,108 @@ const Chatbot = () => {
     }
   }, [messages, isTyping]);
 
-  const responses = {
-    "What courses do you offer?":
-      "We offer Computer Science, Electronics, Mechanical, and Civil Engineering programs. 📚",
-    "How can I apply?":
-      "You can apply online via our admission portal. 📝 Need me to share the link?",
-    "Where is your office?":
-      "Our office is located in Erode, Tamil Nadu. 📍 You’re welcome to visit anytime!",
-    default: "Great question 👍 We’ll get back to you with more details soon!",
+  // --- Reply Logic (friend's code adapted) ---
+  const getReply = (text) => {
+    const lower = text.toLowerCase();
+    let reply = "Great question 👍 We’ll get back to you with more details soon!";
+
+    if (lower.includes("hello") || lower.includes("hi") || lower.includes("hey")) {
+      reply = "Hello! 👋 How can I assist you today?";
+    } else if (lower.includes("help")) {
+      reply =
+        "You can ask about: Company, Services, Careers, Resume, Internship, Training, Pricing, Timeline, Technologies, Portfolio, Support, Contact, Location, Payment, Clients, Testimonials, Blogs, or Policies.";
+    } else if (lower.includes("about") || lower.includes("company")) {
+      reply =
+        "We are a LetNext Technologies provider delivering web, mobile, cloud, and AI-powered applications.";
+    } else if (lower.includes("service")) {
+      reply =
+        "✅ Web Development\n✅ Mobile Apps\n✅ Cloud Solutions\n✅ UI/UX Design\n✅ AI & ML\n✅ Digital Marketing";
+    } else if (lower.includes("career") || lower.includes("job")) {
+      reply = "We’re hiring! 🚀 Upload your resume and our HR team will review it.";
+    } else if (lower.includes("resume") || lower.includes("cv")) {
+      reply =
+        "Upload your resume in PDF/DOCX format on our careers page, and we’ll get in touch.";
+    } else if (lower.includes("internship") || lower.includes("intern")) {
+      reply =
+        "Yes! We provide internships in Web Development, AI/ML, Data Science, and Cloud.";
+    } else if (lower.includes("training") || lower.includes("course")) {
+      reply =
+        "We offer corporate training in MERN, Python/Django, Cloud, AI, and DevOps.";
+    } else if (
+      lower.includes("price") ||
+      lower.includes("pricing") ||
+      lower.includes("cost")
+    ) {
+      reply =
+        "Our pricing is flexible depending on project scope. Can you share your requirements?";
+    } else if (
+      lower.includes("timeline") ||
+      lower.includes("time") ||
+      lower.includes("duration")
+    ) {
+      reply = "Projects usually take 4–12 weeks depending on complexity.";
+    } else if (lower.includes("technology") || lower.includes("stack")) {
+      reply =
+        "We us Fullstack Development, Java, Python, EmbeddedSystem, MobileApp Development, Webdevelopment.";
+    } else if (lower.includes("portfolio") || lower.includes("project")) {
+      reply = "You can view our past projects in our portfolio section 📂.";
+    } else if (
+      lower.includes("support") ||
+      lower.includes("issue") ||
+      lower.includes("problem")
+    ) {
+      reply = "For support, email support@company.com or raise a ticket in our portal.";
+    } else if (
+      lower.includes("contact") ||
+      lower.includes("phone") ||
+      lower.includes("email")
+    ) {
+      reply =
+        "📞 ‪+91 90433 27940‬ | 📧 lnt@letnexttechnologies.com | 🌍 https://lntnexttechnologies.com/";
+    } else if (
+      lower.includes("location") ||
+      lower.includes("office") ||
+      lower.includes("address")
+    ) {
+      reply =
+        "Our company is in Gobichellipalayam, India 🌍. We also work with clients globally.";
+    } else if (
+      lower.includes("payment") ||
+      lower.includes("invoice") ||
+      lower.includes("pay")
+    ) {
+      reply = "We accept Bank Transfer, UPI, Credit/Debit cards, and PayPal.";
+    } else if (lower.includes("testimonial") || lower.includes("review")) {
+      reply = "Our clients love us ❤. You can read testimonials on our website.";
+    } else if (lower.includes("blog") || lower.includes("news")) {
+      reply =
+        "Check out our blogs for industry insights, case studies, and tech updates.";
+    } else if (lower.includes("event") || lower.includes("webinar")) {
+      reply =
+        "We regularly conduct webinars and events 🎤. Follow us on LinkedIn for updates.";
+    } else if (
+      lower.includes("privacy") ||
+      lower.includes("policy") ||
+      lower.includes("terms")
+    ) {
+      reply =
+        "You can read our Privacy Policy and Terms of Service on our website.";
+    } else if (
+      lower.includes("newsletter") ||
+      lower.includes("update") ||
+      lower.includes("subscribe")
+    ) {
+      reply =
+        "Subscribe to our newsletter 📩 to stay updated with company news and offers.";
+    } else if (
+      lower.includes("bye") ||
+      lower.includes("goodbye") ||
+      lower.includes("see you")
+    ) {
+      reply = "Goodbye! 👋 Have a great day!";
+    }
+
+    return reply;
   };
 
   const toggleChat = () => {
@@ -55,7 +149,7 @@ const Chatbot = () => {
     setIsTyping(true);
 
     setTimeout(() => {
-      const reply = responses[text] || responses.default;
+      const reply = getReply(text);
       setMessages((prev) => [...prev, { from: "bot", text: reply }]);
       setIsTyping(false);
     }, 900);
@@ -70,11 +164,10 @@ const Chatbot = () => {
 
   return (
     <div className="chatbot-container">
-      {/* Floating buttons are rendered to document.body via portal.
-          hide={open} will hide them while chat is open. */}
+      {/* Floating buttons */}
       <FloatingButtons hide={open} />
 
-      {/* Toggle */}
+      {/* Toggle button */}
       <button
         aria-label="Toggle chat"
         className={`chatbot-toggle bounce ${rotating ? "rotate" : ""}`}
@@ -100,17 +193,6 @@ const Chatbot = () => {
             ))}
 
             {isTyping && <div className="chat-msg bot typing fade-in">Typing...</div>}
-
-            {/* Suggested Questions */}
-            <div className="chatbot-suggestions">
-              <button onClick={() => handleSend("What courses do you offer?")}>
-                What courses do you offer?
-              </button>
-              <button onClick={() => handleSend("How can I apply?")}>How can I apply?</button>
-              <button onClick={() => handleSend("Where is your office?")}>
-                Where is your office?
-              </button>
-            </div>
           </div>
 
           <div className="chatbot-input">

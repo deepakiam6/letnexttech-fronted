@@ -9,10 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faLinkedin,
-  faFacebook,
-  faXTwitter,
   faInstagram,
-  faYoutube,
   faWhatsapp,
 } from "@fortawesome/free-brands-svg-icons";
 import Footer from "./Footer"; // ✅ Import Footer component
@@ -34,7 +31,8 @@ const Layout = ({ children }) => {
         {/* Main Navbar */}
         <nav className="navbar">
           <div className="logo-container">
-            <div className="logo-placeholder">LetNext Tech</div>
+            <div className="logo-placeholder">LetNext Tech
+            </div>
           </div>
           <div className="nav-links-container">
             <div className="nav-links">
@@ -89,47 +87,33 @@ const Layout = ({ children }) => {
           <li>
             <Link to="/contact">Contact Us</Link>
           </li>
-           <li><Link to="/applications">Applications</Link></li> {/* ✅ new link */}
         </ul>
         <div className="sidebar-contact">
           <p>
-            <FontAwesomeIcon icon={faEnvelope} /> info@vectorindia.org
+            <FontAwesomeIcon icon={faEnvelope} /> lnt@letnexttechnologies.com
           </p>
           <p>
-            <FontAwesomeIcon icon={faPhone} /> 98666 66699
+            <FontAwesomeIcon icon={faPhone} /> 91 9043327940
           </p>
         </div>
         <div className="sidebar-socials">
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQGD9tujpes_yQAAAZlhMa6wkOfdpRWd1RTQ57heeVHmPcQh8jrVuoixO1BngLCP4TmO9psa3huvj6wsLm0Z8fz46FEMoBNs45L30-uCU38akyopMxmEPT4SK1RpFWxtB-xK9i8=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fletnexttechnologies1%3Futm_source%3Dshare%26utm_campaign%3Dshare_via%26utm_content%3Dprofile%26utm_medium%3Dandroid_app"
             target="_blank"
             rel="noopener noreferrer"
           >
             <FontAwesomeIcon icon={faLinkedin} />
           </a>
           <a
-            href="https://facebook.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FontAwesomeIcon icon={faFacebook} />
-          </a>
-          <a
-            href="https://instagram.com"
+            href="https://www.instagram.com/letnext_technologies/?igsh=MWF5MnZvN3pvbjF2#"
             target="_blank"
             rel="noopener noreferrer"
           >
             <FontAwesomeIcon icon={faInstagram} />
           </a>
+         
           <a
-            href="https://youtube.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FontAwesomeIcon icon={faYoutube} />
-          </a>
-          <a
-            href="https://whatsapp.com"
+            href="https://api.whatsapp.com/send/?phone=919043327940&text&type=phone_number&app_absent=0"
             target="_blank"
             rel="noopener noreferrer"
           >
