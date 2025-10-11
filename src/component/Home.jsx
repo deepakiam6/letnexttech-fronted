@@ -1,6 +1,6 @@
 // src/component/Home.jsx
 import React, { useState, useEffect } from 'react';
-import './Home.css';
+import './home.css';
 import ApplyHere from './ApplyHere';
 import blog1 from "../assets/blog1.jpg";
 import blog2 from "../assets/blog2.jpg";
