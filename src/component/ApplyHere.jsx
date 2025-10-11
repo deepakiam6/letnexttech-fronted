@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./ApplyHere.css";
+import "./applyHere.css";
 import { FaMicrochip, FaJava, FaPython } from "react-icons/fa";
 //import applyImage from "../assets/ApplyHere.jpeg"; // ✅ import image correctly
 
