@@ -51,8 +51,15 @@ const Layout = ({ children }) => {
               <Link to="/contact" className="nav-item">
                 Contact Us
               </Link>
+
             </div>
             <div className="nav-actions">
+              <Link
+                  to="/scholarship-form"
+                  className="nav-button"
+                >
+                 Apply Here
+                </Link>
               <Link to="/admission"className="nav-button">Admission</Link>
               <Link to="/student-login"className="nav-button">Student Login</Link>
             </div>
@@ -87,13 +94,22 @@ const Layout = ({ children }) => {
           <li>
             <Link to="/contact">Contact Us</Link>
           </li>
+          <li>
+            <Link to="/admission">Admission</Link>
+          </li>
+          <li>
+            <Link to="/Student-login">Student Login</Link>
+          </li>
         </ul>
         <div className="sidebar-contact">
           <p>
-            <FontAwesomeIcon icon={faEnvelope} /> lnt@letnexttechnologies.com
+            <FontAwesomeIcon icon={faEnvelope} /> <a href="mailto:lnt@letnexttechnologies.com">  lnt@letnexttechnologies.com</a>
           </p>
+         <p>  
+          <p></p>
+         </p>
           <p>
-            <FontAwesomeIcon icon={faPhone} /> 91 9043327940
+            <FontAwesomeIcon icon={faPhone} /> <a href="tel:+919940847940">+91 9940847940</a>
           </p>
         </div>
         <div className="sidebar-socials">

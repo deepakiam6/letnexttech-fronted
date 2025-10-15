@@ -60,13 +60,13 @@ body, html {
     justify-content: space-between;
     align-items: center;
     padding: 1rem 1rem;
-    background-color: #fff;
+    background-color: #000000;
 }
 
 .logo-placeholder {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #002244;
+    color: #ffffff;
 }
 
 .nav-links-container {
@@ -231,7 +231,7 @@ body, html {
     }
 
     .nav-item {
-        color: #002244;
+        color: #ffffff;
         text-decoration: none;
         font-weight: 600;
         padding: 0.75rem 1rem;
@@ -245,7 +245,7 @@ body, html {
     }
     
     .nav-button {
-        background-color: #f7931e;
+        background-color: #000000;
         color: #fff;
         border: none;
         border-radius: 5px;

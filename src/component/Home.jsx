@@ -114,6 +114,8 @@ const Home = () => {
                             <div className="course-image embedded"></div>
                             <h3>Embedded Systems</h3>
                             <p className="course-description">
+                                <br/>
+                                <br/>
                                 A comprehensive course covering everything from the basics of C
                                 programming to advanced concepts in ARM, RTOS, and Linux Kernel.
                                 Gain hands-on experience in building and debugging real-time
@@ -129,6 +131,8 @@ const Home = () => {
                             <div className="course-image java"></div>
                             <h3>Full Stack Development (Java)</h3>
                             <p className="course-description">
+                                <br/>
+                                <br/>
                                 Learn the fundamentals of Java from scratch and progress to
                                 building scalable web applications with Spring Boot, Hibernate,
                                 and modern front-end frameworks like React. Master the skills to
