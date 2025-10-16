@@ -20,7 +20,7 @@ import Chatbot from "./component/Chatbot";
 import FloatingButtons from "./component/FloatingButtons";
 import Popup from "./component/Popup";
 import ScholarshipForm from "./component/ScholarshipForm";
-
+import DemoClass from "./component/DemoClass";
 
 function App() {
 
@@ -48,7 +48,10 @@ function App() {
           <Route path="/admission" element={<Admission/>} />
           <Route path="/student-login" element={<StudentLogin />} />
           <Route path="/scholarship-form" element={<ScholarshipForm />} />
-
+          <Route path="/demo-class" element={<DemoClass />} />
+          <Route path="/courses/:embedded/demo-class" element={<DemoClass />} />
+          <Route path="/courses/:java/demo-class" element={<DemoClass />} />
+          <Route path="/courses/:python/demo-class" element={<DemoClass />} />
         </Routes>
          <Chatbot />
           <FloatingButtons />
