@@ -105,9 +105,7 @@ const Layout = ({ children }) => {
           <p>
             <FontAwesomeIcon icon={faEnvelope} /> <a href="mailto:lnt@letnexttechnologies.com">  lnt@letnexttechnologies.com</a>
           </p>
-         <p>  
-          <p></p>
-         </p>
+    
           <p>
             <FontAwesomeIcon icon={faPhone} /> <a href="tel:+919940847940">+91 9940847940</a>
           </p>
