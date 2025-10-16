@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom"; // ✅ Add this import
 import "./EmbeddedCourse.css";
 import embeddedImg from "../assets/embedded-course.jpg"; // make sure path is correct
 
 export default function EmbeddedCourse() {
   const [activeStep, setActiveStep] = useState(0);
+  const navigate = useNavigate(); // ✅ Initialize navigate here
 
   const steps = [
     {
@@ -107,19 +109,28 @@ export default function EmbeddedCourse() {
           </p>
 
           <div className="journey-cta">
-  <button className="btn-primary">Attend Free Demo Class</button>
+            {/* ✅ Working navigation */}
+            <button
+              className="btn-primary"
+              onClick={() => navigate("/courses/embedded/demo-class")}
+            >
+              Attend Free Demo Class
+            </button>
 
-  {/* ✅ Working syllabus download */}
-  <a
-    href="/syllabus/embeddedsyllabus.pdf"
-    download="Embedded-System-Syllabus.pdf"
-    className="btn-outline"
-    style={{ textDecoration: "none", display: "inline-block", textAlign: "center" }}
-  >
-    Download Syllabus
-  </a>
-</div>
-
+            {/* ✅ Working syllabus download */}
+            <a
+              href="/syllabus/embeddedsyllabus.pdf"
+              download="Embedded-System-Syllabus.pdf"
+              className="btn-outline"
+              style={{
+                textDecoration: "none",
+                display: "inline-block",
+                textAlign: "center",
+              }}
+            >
+              Download Syllabus
+            </a>
+          </div>
         </div>
 
         <div className="journey-right">

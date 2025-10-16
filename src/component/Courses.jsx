@@ -1,7 +1,8 @@
-import React from 'react';
 import './courses.css';
 import { Link } from "react-router-dom";
-
+import javaImg from '../assets/Java-Learnmore.jpg';
+import pythonImg from '../assets/Python-Learnmore.jpg';
+import embeddedImg from '../assets/Embedded-Learnmore.jpg';
 
 const Courses = () => {
   return (

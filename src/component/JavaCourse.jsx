@@ -1,10 +1,11 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./JavaCourse.css";
 import javaImg from "../assets/java-course.jpg"; // update path if needed
 
 export default function JavaCourse() {
   const [activeStep, setActiveStep] = useState(0);
-
+  const navigate = useNavigate();     
   const steps = [
     {
       title: "Core Java",
@@ -137,7 +138,9 @@ export default function JavaCourse() {
           </p>
 
           <div className="journey-cta">
-  <button className="btn-primary">Attend Free Demo Class</button>
+     <button className="btn-primary" onClick={() => navigate("/courses/java/demo-class")}>
+              Attend Free Demo Class
+            </button>
 
   {/* ✅ Working syllabus download */}
   <a

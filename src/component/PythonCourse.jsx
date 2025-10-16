@@ -1,10 +1,11 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./PythonCourse.css";
 import pythonImg from "../assets/python-course.jpg"; // update path if needed
 
 export default function PythonCourse() {
   const [activeStep, setActiveStep] = useState(0);
-
+  const navigate = useNavigate(); 
   const steps = [
     {
       title: "Core Python",
@@ -134,7 +135,10 @@ export default function PythonCourse() {
           </p>
 
          <div className="journey-cta">
-  <button className="btn-primary">Attend Free Demo Class</button>
+          <button className="btn-primary" onClick={() => navigate("/courses/python/demo-class")}>
+              Attend Free Demo Class
+            </button>
+
 
   {/* ✅ Working syllabus download */}
   <a

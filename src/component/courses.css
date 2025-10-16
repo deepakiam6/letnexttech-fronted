@@ -193,15 +193,15 @@
 }
 
 .course-image.java {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('D:/LetNext Course 1/LetNext Course/frontend/src/assets/Java-Learnmore.jpg');
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('../assets/Java-Learnmore.jpg');
 }
 
 .course-image.python {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('D:/LetNext Course 1/LetNext Course/frontend/src/assets/Python-Learnmore.jpg');
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('../assets/Python-Learnmore.jpg');
 }
 
 .course-image.embedded {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('D:/LetNext Course 1/LetNext Course/frontend/src/assets/Embedded-Learnmore.jpg');
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('../assets/Embedded-Learnmore.jpg');
 }
 
 .course-card:hover .course-image {
