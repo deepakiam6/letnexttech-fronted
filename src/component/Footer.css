@@ -335,6 +335,8 @@
   display: flex;
   gap: 15px;
   margin-top: 20px;
+  justify-content: center;   /* Centers icons horizontally */
+  align-items: center;
 }
 
 .social-icons a {
@@ -575,6 +577,7 @@
   }
   
   .social-icons a {
+    flex-wrap: wrap;
     width: 45px;
     height: 45px;
     font-size: 1.1rem;
