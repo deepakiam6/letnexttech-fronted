@@ -1,38 +1,41 @@
 // src/component/Home.jsx
 import React, { useState, useEffect } from 'react';
-import './home.css';
-import ApplyHere from './ApplyHere';
+import { useNavigate } from 'react-router-dom';
+import './Home.css';
 import blog1 from "../assets/blog1.jpg";
 import blog2 from "../assets/blog2.jpg";
 import blog3 from "../assets/blog3.jpg";
-
+import digital from "../assets/digital-marketing-course.jpg";
 
 const Home = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
+    const navigate = useNavigate();
 
     const slides = [
         { 
             id: 1, 
-            text: "Empowering Futures with Full Stack Development",
-            image: "/carousel1.jpg"
+            text: "Empowering Futures with Full Stack Development", 
+            description: "Master the latest technologies and build amazing web applications",
+            image: "/carousel1.jpg" 
         },
         { 
             id: 2, 
-            text: "Become an Expert in Embedded Systems",
-            image: "/carousel2.jpg"
+            text: "Become an Expert in Embedded Systems", 
+            description: "Learn hardware programming and real-time systems development",
+            image: "/carousel2.jpg" 
         },
         { 
             id: 3, 
-            text: "Your Gateway to Data Science Careers",
-            image: "/carousel3.jpg"
+            text: "Your Gateway to Data Science Careers", 
+            description: "Unlock the power of data with Python and machine learning",
+            image: "/carousel3.jpg" 
         }
     ];
 
     useEffect(() => {
         const slideInterval = setInterval(() => {
-            setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
+            setCurrentSlide(prev => (prev + 1) % slides.length);
         }, 5000);
-
         return () => clearInterval(slideInterval);
     }, [slides.length]);
 
@@ -40,33 +43,68 @@ const Home = () => {
         setCurrentSlide(index);
     };
 
+    const nextSlide = () => {
+        setCurrentSlide((prev) => (prev + 1) % slides.length);
+    };
+
+    const prevSlide = () => {
+        setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+    };
+
+    const handleEnrollNow = () => {
+        navigate('/courses');
+    };
+
     return (
         <div className="home-container">
             <main className="main-content">
-                {/* Hero Section - Full Width Carousel */}
+
+                {/* Hero Section */}
                 <section id="home" className="hero-carousel-section">
                     <div className="carousel-wrapper">
                         <div
                             className="carousel-track"
                             style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                         >
-                            {slides.map((slide) => (
+                            {slides.map(slide => (
                                 <div key={slide.id} className="carousel-slide">
                                     <div className="image-container">
                                         <img 
                                             src={slide.image} 
-                                            alt={`Slide ${slide.id}`}
-                                            className="carousel-img"
+                                            alt={slide.text}
+                                            className="carousel-img" 
                                         />
+                                        <div className="carousel-overlay"></div>
                                     </div>
+
                                     <div className="slide-content">
+                                        <span className="slide-badge">Premium Courses</span>
                                         <h1>{slide.text}</h1>
-                                        <p>Discover your potential with us.</p>
+                                        <p>{slide.description}</p>
+                                        <button 
+                                            className="cta-buttons"
+                                            onClick={handleEnrollNow}
+                                        >
+                                            Enroll Now
+                                        </button>
                                     </div>
                                 </div>
                             ))}
                         </div>
                     </div>
+
+                    {/* Navigation Buttons - Uncommented and working
+                    <button className="carousel-btn carousel-btn-prev" onClick={prevSlide}>
+                        <svg fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+                        </svg>
+                    </button>
+                    <button className="carousel-btn carousel-btn-next" onClick={nextSlide}>
+                        <svg fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                        </svg>
+                    </button> */}
+
                     <div className="carousel-dots">
                         {slides.map((_, index) => (
                             <span
@@ -78,130 +116,125 @@ const Home = () => {
                     </div>
                 </section>
 
-                {/* Rest of the sections remain the same */}
+                {/* Placement Section */}
                 <section className="placement-section">
                     <div className="placement-content">
-                        <h2>
-                            Unbelievable placement records, you can check on only
-                            <br />
-                            dream big, you can get it.
-                        </h2>
+                        <h2>Unbelievable placement records, dream big, you can get it.</h2>
+
                         <div className="stats-grid">
                             <div className="stat-item">
-                                <h3>000</h3>
+                                <h3>950+</h3>
                                 <p>Students placed in MNCs</p>
                             </div>
                             <div className="stat-item">
-                                <h3>000</h3>
+                                <h3>650+</h3>
                                 <p>Students placed with 6+LPA</p>
                             </div>
                             <div className="stat-item">
-                                <h3>000</h3>
+                                <h3>120+</h3>
                                 <p>Companies hired our students</p>
                             </div>
                             <div className="stat-item">
-                                <h3>000</h3>
+                                <h3>480+</h3>
                                 <p>Full stack students placed</p>
                             </div>
                         </div>
                     </div>
                 </section>
 
+                {/* Courses Section */}
                 <section className="courses-section">
                     <h2 className="section-title">COURSES WE OFFER</h2>
+
                     <div className="course-grid">
+                        {/* Embedded */}
                         <div className="course-card">
                             <div className="course-image embedded"></div>
                             <h3>Embedded Systems</h3>
                             <p className="course-description">
-                                <br/>
-                                <br/>
-                                A comprehensive course covering everything from the basics of C
-                                programming to advanced concepts in ARM, RTOS, and Linux Kernel.
-                                Gain hands-on experience in building and debugging real-time
-                                embedded systems for a high-demand career.
+                                A comprehensive course covering everything from C programming to ARM, RTOS and Linux. Perfect for electronics and computer science students.
                             </p>
                             <div className="course-details">
-                                <span className="duration">Duration: 6 months</span>
-                                <span className="mode">Mode: Offline, Online</span>
+                                <span>Duration: 6 months</span>
+                                <span>Mode: Offline, Online</span>
+                                <span>Projects: 15+ Real-time</span>
                             </div>
                         </div>
 
+                        {/* Java */}
                         <div className="course-card">
                             <div className="course-image java"></div>
                             <h3>Full Stack Development (Java)</h3>
                             <p className="course-description">
-                                <br/>
-                                <br/>
-                                Learn the fundamentals of Java from scratch and progress to
-                                building scalable web applications with Spring Boot, Hibernate,
-                                and modern front-end frameworks like React. Master the skills to
-                                become a versatile full-stack developer.
+                                Learn Java + Spring Boot + React to become a complete full-stack developer. Build enterprise-level applications with modern frameworks.
                             </p>
                             <div className="course-details">
-                                <span className="duration">Duration: 6 months</span>
-                                <span className="mode">Mode: Offline, Online</span>
+                                <span>Duration: 6 months</span>
+                                <span>Mode: Offline, Online</span>
+                                <span>Projects: 20+ Web Apps</span>
                             </div>
                         </div>
 
+                        {/* Python */}
                         <div className="course-card">
                             <div className="course-image python"></div>
                             <h3>Full Stack Development (Python)</h3>
                             <p className="course-description">
-                                A complete journey from Python basics to advanced web development
-                                with Django and Flask. This course includes front-end mastery
-                                with HTML, CSS, and JavaScript, preparing you to build powerful,
-                                data-driven web applications.
+                                Covers Python, Django, Flask along with full front-end development. Ideal for beginners and experienced developers alike.
                             </p>
                             <div className="course-details">
-                                <span className="duration">Duration: 6 months</span>
-                                <span className="mode">Mode: Offline, Online</span>
+                                <span>Duration: 6 months</span>
+                                <span>Mode: Offline, Online</span>
+                                <span>Projects: 25+ Applications</span>
+                            </div>
+                        </div>
+
+                        {/* Digital Marketing */}
+                        <div className="course-card">
+                            <div className="course-image" style={{ backgroundImage: `url(${digital})` }}></div>
+                            <h3>Digital Marketing</h3>
+                            <p className="course-description">
+                                Learn SEO, Google Ads, Social Media Marketing, Content Strategy, Email Marketing, and Web Analytics to run powerful online campaigns.
+                            </p>
+                            <div className="course-details">
+                                <span>Duration: 3 months</span>
+                                <span>Mode: Offline, Online</span>
+                                <span>Projects: 10+ Campaigns</span>
                             </div>
                         </div>
                     </div>
-
-                    {/* <div className="apply-here-wrapper">
-                        <ApplyHere />
-                    </div> */}
                 </section>
 
-               <section className="blog-section">
-    <h2 className="section-title">OUR BLOG</h2>
-    <div className="blog-grid">
-        <div className="blog-card">
-            <img src={blog1} alt="Blog 1" className="blog-image" />
-            <div className="blog-content">
-                <h3>How to Kickstart Your Full Stack Journey</h3>
-                <p>
-                    Learn the essential steps to begin your career as a full stack
-                    developer with practical tips and resources.
-                </p>
-            </div>
-        </div>
+                {/* Blog Section */}
+                <section className="blog-section">
+                    <h2 className="section-title">OUR BLOG</h2>
 
-        <div className="blog-card">
-            <img src={blog2} alt="Blog 2" className="blog-image" />
-            <div className="blog-content">
-                <h3>Top Embedded Systems Trends in 2025</h3>
-                <p>
-                    Explore the future of embedded systems with emerging technologies,
-                    tools, and career opportunities.
-                </p>
-            </div>
-        </div>
+                    <div className="blog-grid">
+                        <div className="blog-card">
+                            <img src={blog1} alt="Full Stack Journey" className="blog-image" />
+                            <div className="blog-content">
+                                <h3>How to Kickstart Your Full Stack Journey</h3>
+                                <p>Learn the essential steps to begin your career in full stack development with our comprehensive guide.</p>
+                            </div>
+                        </div>
 
-        <div className="blog-card">
-            <img src={blog3} alt="Blog 3" className="blog-image" />
-              <div className="blog-content">
-                <h3>How to Kickstart Your Full Stack Journey</h3>
-                <p>
-                    Learn the essential steps to begin your career as a full stack
-                    developer with practical tips and resources.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
+                        <div className="blog-card">
+                            <img src={blog2} alt="Embedded Systems Trends" className="blog-image" />
+                            <div className="blog-content">
+                                <h3>Top Embedded Systems Trends in 2025</h3>
+                                <p>Explore the future of embedded systems and IoT technologies that are shaping our world.</p>
+                            </div>
+                        </div>
+
+                        <div className="blog-card">
+                            <img src={blog3} alt="Digital Marketing" className="blog-image" />
+                            <div className="blog-content">
+                                <h3>Digital Marketing Strategies for 2025</h3>
+                                <p>Discover the latest digital marketing trends and strategies to boost your online presence.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
             </main>
         </div>

@@ -8,7 +8,7 @@ import Contact from './component/Contact';
 import JavaCourse from "./component/JavaCourse";
 import PythonCourse from "./component/PythonCourse";
 import EmbeddedCourse from "./component/EmbeddedCourse";
-import Applications from "./component/Applications";  // ✅ new import
+import Applications from "./component/Applications"; 
 import AdminPage from "./pages/AdminPage"; 
 import PrivacyPolicy from "./component/PrivacyPolicy";
 import TermsOfService from "./component/TermsOfService";

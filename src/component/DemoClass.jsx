@@ -10,18 +10,47 @@ export default function DemoClass() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [meetingLink, setMeetingLink] = useState("");
+
+  // ✅ Change this URL depending on where your backend is running
+  // For local testing:
+  const API_URL = "http://localhost:5000/api/demo-bookings";
+
+  // For deployed backend (example: Render or Railway):
+  // const API_URL = "https://your-backend-name.onrender.com/api/demo-bookings";
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setError("");
 
-    // ✅ You can integrate an API here to send form data to backend or email
-    console.log("Demo booked:", form);
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
 
-    setSubmitted(true);
+      const data = await response.json();
+
+      if (data.success) {
+        setSubmitted(true);
+        setMeetingLink(data.meetingLink || "#");
+      } else {
+        throw new Error(data.error || "Something went wrong");
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      setError("Failed to book demo class. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {
@@ -33,9 +62,9 @@ export default function DemoClass() {
           <strong>{form.date}</strong> at <strong>{form.time}</strong>.
         </p>
         <p>
-          We’ll send your meeting link (Zoom or Google Meet) to{" "}
-          <strong>{form.email}</strong>.
+          We’ll send your meeting link to <strong>{form.email}</strong>.
         </p>
+        <br/>
       </div>
     );
   }
@@ -81,10 +110,22 @@ export default function DemoClass() {
           onChange={handleChange}
           required
         />
+        <label>Course</label>
+           <input
+            type="text"
+            name="course"
+            value={form.course || ""}
+            onChange={handleChange}
+            placeholder=".eg embedded,java,python"
+            required
+        />
 
-        <button type="submit" className="btn-primary">
-          Confirm Booking
+
+        <button type="submit" className="btn-primary" disabled={loading}>
+          {loading ? "Booking..." : "Confirm Booking"}
         </button>
+
+        {error && <p className="error">{error}</p>}
       </form>
     </div>
   );

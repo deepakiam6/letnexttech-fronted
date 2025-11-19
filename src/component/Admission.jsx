@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 export default function Admissions() {
   return (
+    
     <div className="admissions-page">
       {/* ===== Banner ===== */}
       <section className="admissions-banner">

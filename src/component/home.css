@@ -24,7 +24,7 @@
 .section-title {
     font-size: 3rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #1e40af 0%, #6366f1 100%);
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 50%, #2563eb 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -53,7 +53,7 @@
     transform: translateX(-50%);
     width: 80px;
     height: 4px;
-    background: linear-gradient(90deg, #6366f1, #06b6d4);
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
     border-radius: 2px;
     animation: linePulse 3s ease-in-out infinite;
 }
@@ -69,14 +69,15 @@
     }
 }
 
-/* --- Hero Carousel - Full Width --- */
+/* --- Hero Carousel - Professional Design --- */
 .hero-carousel-section {
     position: relative;
     width: 100vw;
     margin-left: calc(-50vw + 50%);
     overflow: hidden;
-    height: 88vh;
-    max-height: none !important;
+    height: 95vh;
+    min-height: 650px;
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 50%, #bfdbfe 100%);
 }
 
 .carousel-wrapper {
@@ -89,7 +90,7 @@
 .carousel-track {
     display: flex;
     height: 100%;
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .carousel-slide {
@@ -116,162 +117,318 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+    transform: scale(1);
+    transition: transform 0.8s ease;
+    /* Best quality image rendering */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: high-quality;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    will-change: transform;
+    /* Prevent image compression artifacts */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Ensure sharp rendering - removed blur, enhanced clarity */
+    filter: contrast(1.1) brightness(1.05) saturate(1.1);
+}
+
+.carousel-slide:hover .carousel-img {
+    transform: scale(1.02);
+}
+
+.carousel-overlay {
     position: absolute;
     top: 0;
     left: 0;
-    animation: zoomBg 20s ease-in-out infinite;
-    transform-origin: center center;
-    filter: brightness(0.95);
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(219, 234, 254, 0.15) 0%,
+        rgba(239, 246, 255, 0.1) 50%,
+        rgba(191, 219, 254, 0.12) 100%
+    );
+    z-index: 1;
 }
 
-@keyframes zoomBg {
-    0% {
-        transform: scale(1) rotate(0deg);
-    }
-    50% {
-        transform: scale(1.1) rotate(0.5deg);
-    }
-    100% {
-        transform: scale(1) rotate(0deg);
-    }
+.carousel-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at 30% 50%,
+        rgba(59, 130, 246, 0.08) 0%,
+        transparent 50%
+    );
 }
 
 .slide-content {
     position: relative;
     z-index: 2;
     text-align: center;
-    color: #fff;
+    color: #000;
     padding: 0 2rem;
-    max-width: 1200px;
+    max-width: 1100px;
     width: 100%;
+    animation: fadeInUp 0.8s ease-out;
 }
 
-/* Title without shadow */
-/* Title Animation */
-.slide-content h1 {
-    font-size: 4rem;
-    font-weight: 800;
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    transform: translateY(40px);
-    animation: fadeUp 1s ease 0.3s forwards, blueWhiteGlow 3s ease-in-out infinite;
-    line-height: 1.1;
-    color: #000000;
-}
-
-/* Paragraph - same animation and glow as h1 */
-.slide-content p {
-    font-size: 2rem;
-    max-width: 800px;
-    margin: 0 auto;
-    opacity: 0;
-    transform: translateY(40px);
-    animation: fadeUp 1s ease 0.6s forwards, blueWhiteGlow 3s ease-in-out infinite;
-    line-height: 1.5;
-    color: #ff4000;
-    font-weight: 700;
-    text-align: center;
-}
-
-/* Shared Animations */
-@keyframes fadeUp {
-    0% {
+@keyframes fadeInUp {
+    from {
         opacity: 0;
-        transform: translateY(40px);
+        transform: translateY(30px);
     }
-    100% {
+    to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@keyframes blueWhiteGlow {
-    0%, 100% {
-        text-shadow:
-            0 0 15px #ffffff,
-            0 0 25px #222121,
-            0 0 35px #000000;
-    }
-    50% {
-        text-shadow:
-            0 0 25px #ffffff,
-            0 0 40px #232329,
-            0 0 55px #ffffff,
-            0 0 70px #000000;
-    }
+.slide-badge {
+    display: inline-block;
+    padding: 0.5rem 0.5rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95));
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: black;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    text-shadow: 
+        0 0 6px rgba(255, 255, 255, 0.8),
+        0 0 12px rgba(255, 255, 255, 0.6),
+        0 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 0.8s ease-out 0.2s both;
 }
 
-/* Removed Dark Overlay */
-.carousel-slide::before {
-    content: none !important;
+.slide-content h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.15;
+    color: #3B82F6;
+    text-shadow: 
+        0 0 10px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(0, 0, 0, 0.7),
+        0 0 30px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(0, 0, 0, 0.3),
+        0 4px 8px rgba(0, 0, 0, 0.6),
+        0 8px 16px rgba(0, 0, 0, 0.4);
+    animation: fadeInUp 0.8s ease-out 0.3s both;
 }
 
-/* Enhanced Dots */
-.carousel-dots {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 16px;
-    z-index: 3;
+.slide-content p {
+    font-size: 1.35rem;
+    max-width: 750px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    color: white;
+    font-weight: 400;
+    text-shadow: 
+        0 0 8px rgba(0, 0, 0, 0.9),
+        0 0 16px rgba(0, 0, 0, 0.7),
+        0 0 24px rgba(0, 0, 0, 0.5),
+        0 2px 6px rgba(0, 0, 0, 0.6),
+        0 4px 12px rgba(0, 0, 0, 0.4);
+    animation: fadeInUp 0.8s ease-out 0.4s both;
 }
 
-.dot {
-    width: 16px;
-    height: 16px;
-    background-color: rgba(255, 255, 255, 0.4);
-    border-radius: 50%;
+.cta-buttons {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #000000;
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
     cursor: pointer;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 2px solid transparent;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 0.8s ease-out 0.5s both;
     position: relative;
     overflow: hidden;
 }
 
-.dot::before {
+.cta-buttons::before {
     content: '';
     position: absolute;
     top: 0;
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-    transition: left 0.6s ease;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
 }
 
-.dot:hover::before {
+.cta-buttons:hover::before {
     left: 100%;
 }
 
+.cta-buttons:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.6);
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.cta-buttons:active {
+    transform: translateY(-1px);
+}
+
+/* Navigation Buttons - Professional Style */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    backdrop-filter: blur(5px);
+    border: 2px solid transparent;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: rgba(255, 255, 255, 0.6);
+    box-shadow: none;
+}
+
+.carousel-btn:hover,
+.carousel-btn:active,
+.carousel-btn:focus {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(37, 99, 235, 0.9));
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+    color: #ffffff;
+}
+
+.carousel-btn:active {
+    transform: translateY(-50%) scale(1.05);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.95), rgba(29, 78, 216, 0.95));
+}
+
+/* Touch device support */
+@media (hover: none) and (pointer: coarse) {
+    .carousel-btn:active {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(37, 99, 235, 0.9));
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-50%) scale(1.1);
+        box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+        color: #ffffff;
+    }
+}
+
+.carousel-btn svg {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    transition: filter 0.3s ease;
+}
+
+.carousel-btn:hover svg,
+.carousel-btn:active svg,
+.carousel-btn:focus svg {
+    filter: drop-shadow(0 2px 6px rgba(59, 130, 246, 0.5));
+}
+
+.carousel-btn-prev {
+    left: 40px;
+}
+
+.carousel-btn-next {
+    right: 40px;
+}
+
+/* Carousel Dots - Modern Design */
+.carousel-dots {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+    padding: 0.75rem 1.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0;
+    position: relative;
+}
+
+.dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: transform 0.4s ease;
+}
+
 .dot:hover {
-    background-color: rgba(255, 255, 255, 0.8);
-    transform: scale(1.2);
+    background-color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.3);
+}
+
+.dot:hover::after {
+    transform: translate(-50%, -50%) scale(1);
 }
 
 .dot.active {
-    background-color: #6366f1;
-    transform: scale(1.4);
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
     border-color: #ffffff;
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
-    animation: dotPulse 2s ease-in-out infinite;
+    width: 36px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.6);
 }
 
-@keyframes dotPulse {
-    0%, 100% {
-        box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
-    }
-    50% {
-        box-shadow: 0 0 30px rgba(99, 102, 241, 0.9);
-    }
+.dot.active::after {
+    display: none;
 }
 
 /* --- Placement Section --- */
 .placement-section {
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
     padding: 6rem 1rem;
     position: relative;
     overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out 0.3s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
 }
 
 .placement-section::before {
@@ -313,7 +470,7 @@
 }
 
 .stat-item {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
     padding: 3rem 2rem;
     border-radius: 20px;
     box-shadow: 
@@ -324,6 +481,8 @@
     backdrop-filter: blur(10px);
     position: relative;
     overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
     animation: statEntrance 0.8s ease-out both;
 }
 
@@ -350,7 +509,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #6366f1, #06b6d4);
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s ease;
@@ -363,16 +522,16 @@
 .stat-item:hover {
     transform: translateY(-12px) scale(1.02);
     box-shadow: 
-        0 20px 50px rgba(99, 102, 241, 0.15),
+        0 20px 50px rgba(96, 165, 250, 0.15),
         0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .stat-item h3 {
-    color: #6366f1;
+    color: #3b82f6;
     font-size: 3.5rem;
     font-weight: 800;
     margin-bottom: 1rem;
-    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -393,9 +552,11 @@
 
 /* --- Courses Section --- */
 .courses-section {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
     padding: 6rem 1rem;
     position: relative;
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out 0.4s forwards;
 }
 
 .course-grid {
@@ -407,7 +568,7 @@
 }
 
 .course-card {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
     border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 24px;
     padding: 2.5rem;
@@ -458,7 +619,7 @@
         0 20px 50px rgba(99, 102, 241, 0.15),
         0 12px 30px rgba(0, 0, 0, 0.1);
     transform: translateY(-12px) scale(1.02);
-    border-color: rgba(99, 102, 241, 0.2);
+    border-color: rgba(59, 130, 246, 0.2);
 }
 
 .course-image {
@@ -482,14 +643,14 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), transparent);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), transparent);
     opacity: 0;
     transition: opacity 0.4s ease;
 }
 
 .course-card:hover .course-image {
     transform: scale(1.05);
-    border-color: #6366f1;
+    border-color: #3b82f6;
 }
 
 .course-card:hover .course-image::before {
@@ -508,6 +669,8 @@
     background-image: url('/assets/python-course.jpg');
 }
 
+
+
 .course-card h3 {
     color: #1e293b;
     font-size: 1.8rem;
@@ -524,7 +687,7 @@
     left: 0;
     width: 40px;
     height: 3px;
-    background: linear-gradient(90deg, #6366f1, #4f46e5);
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
     border-radius: 2px;
     transition: width 0.4s ease;
 }
@@ -559,16 +722,18 @@
 }
 
 .course-card:hover .course-details span {
-    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
     color: white;
     transform: translateX(5px);
 }
 
 /* --- Blog Section --- */
 .blog-section {
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
     padding: 6rem 1rem;
     position: relative;
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out 0.5s forwards;
 }
 
 .blog-grid {
@@ -580,7 +745,7 @@
 }
 
 .blog-card {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 
@@ -631,7 +796,7 @@
 }
 
 .blog-card:hover .blog-content h3 {
-    color: #6366f1;
+    color: #3b82f6;
 }
 
 .blog-content p {
@@ -649,12 +814,63 @@ html {
 
 /* Extra Small Devices (Phones < 480px) */
 @media (max-width: 480px) {
+    .hero-carousel-section {
+        height: 70vh;
+        min-height: 500px;
+    }
+
+    .slide-badge {
+        padding: 0.4rem 1rem;
+        font-size: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
     .slide-content h1 {
-        font-size: 2.2rem;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        line-height: 1.2;
     }
 
     .slide-content p {
-        font-size: 1.1rem;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-buttons {
+        padding: 0.75rem 1.75rem;
+        font-size: 0.95rem;
+    }
+
+    .carousel-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .carousel-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .carousel-btn-prev {
+        left: 15px;
+    }
+
+    .carousel-btn-next {
+        right: 15px;
+    }
+
+    .carousel-dots {
+        bottom: 25px;
+        padding: 0.5rem 1rem;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .dot.active {
+        width: 28px;
     }
 
     .section-title {
@@ -678,7 +894,46 @@ html {
 /* Small Devices (Phones & Small Tablets < 768px) */
 @media (max-width: 767px) {
     .hero-carousel-section {
-        height: 70vh;
+        height: 75vh;
+        min-height: 550px;
+    }
+
+    .slide-badge {
+        padding: 0.45rem 1.25rem;
+        font-size: 0.8rem;
+    }
+
+    .slide-content h1 {
+        font-size: 2.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .slide-content p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    .cta-buttons {
+        padding: 0.875rem 2rem;
+        font-size: 1rem;
+    }
+
+    .carousel-btn {
+        width: 48px;
+        height: 48px;
+    }
+
+    .carousel-btn-prev {
+        left: 20px;
+    }
+
+    .carousel-btn-next {
+        right: 20px;
+    }
+
+    .carousel-dots {
+        bottom: 30px;
+        padding: 0.6rem 1.25rem;
     }
 
     .course-grid {
@@ -702,7 +957,16 @@ html {
 /* Medium Devices (Tablets ≥ 768px and < 1200px) */
 @media (min-width: 768px) and (max-width: 1199px) {
     .hero-carousel-section {
-        height: 80vh;
+        height: 90vh;
+        min-height: 600px;
+    }
+
+    .slide-content h1 {
+        font-size: 3.25rem;
+    }
+
+    .slide-content p {
+        font-size: 1.25rem;
     }
 
     .course-grid {
@@ -712,20 +976,16 @@ html {
     .stats-grid {
         grid-template-columns: repeat(3, 1fr);
     }
-
-    .slide-content h1 {
-        font-size: 3.2rem;
-    }
 }
 
 /* Large Devices (Desktops ≥ 1200px and < 1600px) */
 @media (min-width: 1200px) and (max-width: 1599px) {
     .slide-content h1 {
-        font-size: 3.8rem;
+        font-size: 4.25rem;
     }
 
     .slide-content p {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
     }
 
     .stats-grid {
@@ -740,15 +1000,20 @@ html {
 /* Extra Large Devices (Big Screens ≥ 1600px) */
 @media (min-width: 1600px) {
     .hero-carousel-section {
-        max-height: 1000px;
+        max-height: 950px;
     }
 
     .slide-content h1 {
-        font-size: 5rem;
+        font-size: 4.75rem;
     }
 
     .slide-content p {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
+    }
+
+    .cta-buttons {
+        padding: 1.125rem 3rem;
+        font-size: 1.15rem;
     }
 
     .course-grid {
